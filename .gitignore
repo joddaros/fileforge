@@ -5,7 +5,6 @@
 
 # --- Node / Electron (app/) ---
 /app/node_modules/
-/app/dist/
 /app/out/
 /app/.env
 npm-debug.log*
@@ -20,12 +19,14 @@ Thumbs.db
 *.tmp
 *.temp
 
-# --- Ejecutables portables / instaladores (binarios >100 MB, no suben a GitHub)
+# --- Ejecutables portables / instaladores (binarios >100 MB, subidos con Git LFS)
 # Construirlos localmente con: core\build.bat  y  npm run dist (en app/)
 *.exe
+!/app/dist/*.exe
 *.msi
 *.dmg
 *.blockmap
+!/app/dist/*.blockmap
 
 # --- Temp / historial local de la app ---
 /app/temp/
