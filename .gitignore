@@ -1,0 +1,33 @@
+# === FileForge .gitignore ====================================================
+
+# --- Rust (core/) ---
+/core/target/
+
+# --- Node / Electron (app/) ---
+/app/node_modules/
+/app/dist/
+/app/out/
+/app/.env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+
+# --- Ejecutables portables / instaladores (binarios >100 MB, no suben a GitHub)
+# Construirlos localmente con: core\build.bat  y  npm run dist (en app/)
+*.exe
+*.msi
+*.dmg
+*.blockmap
+
+# --- Temp / historial local de la app ---
+/app/temp/
+/app/test-results/
+/temp/

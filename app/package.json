@@ -1,0 +1,64 @@
+{
+  "name": "fileforge",
+  "productName": "FileForge",
+  "version": "0.1.0",
+  "description": "Conversor de archivos y organizador de PDF",
+  "author": "FileForge",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:smoke": "electron smoke.js",
+    "test:e2e": "playwright test",
+    "pack:dir": "electron-builder --win --dir",
+    "pack:portable": "electron-builder --win portable",
+    "pack:setup": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.66.1"
+  },
+  "build": {
+    "appId": "com.fileforge.app",
+    "productName": "FileForge",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../core/target/release/fileforge-core.exe",
+        "to": "core/fileforge-core.exe"
+      },
+      {
+        "from": "../core/target/release/pdfium.dll",
+        "to": "core/pdfium.dll"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "FileForge-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "FileForge-${version}-setup.exe",
+      "shortcutName": "FileForge"
+    }
+  }
+}
